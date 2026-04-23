@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>结构密码</title>
+    <link rel="stylesheet" href="1.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #eef7ff 0%, #d9eaf9 100%);
+            color: #1a3e50;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem 4rem;
+        }
+
+        /* 装饰性波浪/云纹头 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1f6d8a, #2b9eb3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #2c6e7e;
+            border-top: 2px solid #b9d9f0;
+            display: inline-block;
+            padding-top: 0.6rem;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px -8px rgba(0, 32, 64, 0.1);
+            border: 1px solid rgba(145, 202, 225, 0.6);
+            transition: all 0.2s;
+        }
+
+        .intro-text {
+            font-size: 1.08rem;
+            font-weight: 400;
+            color: #174d5e;
+            text-align: justify;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .intro-text i {
+            font-size: 2.2rem;
+            color: #4da1bb;
+            background: #e1f0f8;
+            padding: 0.6rem;
+            border-radius: 3rem;
+        }
+
+        /* 网格布局，展示结构亮点 */
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 180px;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.3rem 0.8rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(41, 112, 128, 0.08);
+            border: 1px solid #cbe6f2;
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            border-color: #8fcbdf;
+        }
+
+        .stat-number {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #136b84;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2e7c94;
+            margin-top: 0.4rem;
+        }
+
+        .stat-detail {
+            font-size: 0.8rem;
+            color: #437c8c;
+            margin-top: 0.5rem;
+        }
+
+        /* 三部分结构: 东梁桥/西梁桥/浮桥 */
+        .bridge-sections {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.5rem 0 3rem;
+        }
+
+        .section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 1.8rem;
+            overflow: hidden;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 12px 28px -12px rgba(32, 77, 89, 0.2);
+            border: 1px solid #cbe3ed;
+            transition: all 0.25s;
+        }
+
+        .section:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 32px -12px #1a5f6e33;
+        }
+
+        .section-header {
+            background: #cbe2ee7a;
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid #b1d4e6;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1b6b83;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-content {
+            padding: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #bddbe9;
+            flex-wrap: wrap;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #2f6f86;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: #0c4e63;
+        }
+
+        .highlight {
+            background: #dff0f7;
+            border-radius: 2rem;
+            padding: 0.2rem 0.7rem;
+            font-weight: 700;
+            color: #02546e;
+        }
+
+        /* 桥亭区域独特展示 */
+        .pavilion-section {
+            background: linear-gradient(115deg, #e6f4fc, #d2eaf5);
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 2rem;
+            box-shadow: 0 10px 18px rgba(33, 94, 109, 0.1);
+            border: 1px solid #b7deef;
+        }
+
+        .pavilion-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #105e76;
+            margin-bottom: 1rem;
+        }
+
+        .pavilion-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin: 1.2rem 0 1.5rem;
+        }
+
+        .pavilion-type {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #bddbe7;
+        }
+
+        .pavilion-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f829e;
+        }
+
+        .benefit-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+            list-style: none;
+        }
+
+        .benefit-list li {
+            flex: 1 1 200px;
+            background: #ffffffba;
+            border-radius: 2rem;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1b5b71;
+        }
+
+        .benefit-list li i {
+            color: #4797b0;
+            font-size: 1.2rem;
+        }
+
+        /* 艺术化桥墩和桥孔细节表格 */
+        .structural-detail {
+            background: #ffffffd9;
+            border-radius: 1.6rem;
+            margin-top: 2rem;
+            padding: 1.2rem 1.8rem;
+            border: 1px solid #c5e0ed;
+        }
+
+        .grid-two {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            margin: 1rem 0;
+        }
+
+        .detail-item {
+            background: #f3fafd;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            flex: 1;
+            text-align: center;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #236f88;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-number {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #005f7a;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #c7e2ef, transparent);
+        }
+
+        
+
+        @media (max-width: 760px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .section-header h2 {
+                font-size: 1.3rem;
+            }
+            .pavilion-title {
+                font-size: 1.4rem;
+            }
+        }
+        .video-section {
+            margin-bottom: 45px;
+            text-align: center;
+        }
+
+        .video-title {
+            font-size: 20px;
+            color: #2e7c94;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .video-box {
+            width: 100%;
+            max-width: 850px;
+            height: 480px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(26, 95, 180, 0.15);
+            background: #000;
+        }
+
+        .video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="a1">
+        <ul>
+            <li><a href="1.html">首页</a></li>
+            <li><a href="2.html">时间刻度</a></li>
+            <li><a href="3.html">结构密码</a></li>
+            <li><a href="4.html">烟火气息</a></li>
+            
+        </ul>
+    </div>
+    <div id="b">
+        <img src="3.jpg" alt="">
+    </div>
+
+    
+   
+    <div class="container">
+    <div class="hero">
+        <h1> 广济桥 · 浮梁结合结构密码</h1>
+        <div class="sub">「十八梭船廿四洲，廿四楼台廿四样」</div>
+    </div>
+
+    <div class="video-section">
+            <h3 class="video-title">🎬 广济桥结构讲解视频</h3>
+            <div class="video-box">
+                <video src="视频.mp4" controls poster="cover.jpg" preload="auto">
+                    
+                </video>
+            </div>
+    </div>
+
+
+    <div class="intro-card">
+        <div class="intro-text">
+            <i class="fas fa-bridge"></i>
+            <span><strong>广济桥</strong>，位于潮州古城东门外，是中国四大古桥之一，世界第一座启闭式浮梁结合桥。整座桥梁由<strong>东西二段石梁桥</strong>与中间<strong>一段浮桥</strong>组合而成，梁桥则由<strong>桥墩、石梁、桥亭</strong>三部分构成。设计巧妙融合实用与美学，历经风雨仍屹立韩江，堪称“梁舟结合，刚柔相济”的工程典范。</span>
+        </div>
+    </div>
+
+    <!-- 关键数据卡片 -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">518 m</div>
+            <div class="stat-label">全长</div>
+            <div class="stat-detail">东西梁桥 + 中间浮桥</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">30 座</div>
+            <div class="stat-label">桥亭总数</div>
+            <div class="stat-detail">殿式阁12 + 杂式亭台18</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">18 只</div>
+            <div class="stat-label">浮桥木船</div>
+            <div class="stat-detail">启闭式通航设计</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">24座（实际21座）</div>
+            <div class="stat-label">石墩总数</div>
+            <div class="stat-detail">东12墩+西8墩+桥台1座</div>
+        </div>
+    </div>
+
+    <!-- 三大部分详细结构 -->
+    <div class="bridge-sections">
+        <!-- 东边梁桥 -->
+        <div class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-arrow-right"></i>东边梁桥</h2>
+            </div>
+            <div class="section-content">
+                <div class="info-row"><span class="info-label">长度</span><span class="info-value"><strong>283.35 m</strong></span></div>
+                <div class="info-row"><span class="info-label">桥墩数量</span><span class="info-value">12 座桥墩 + 1 座桥台</span></div>
+                <div class="info-row"><span class="info-label">桥孔数量</span><span class="info-value">12 个桥孔</span></div>
+                <div class="info-row"><span class="info-label">结构组成</span><span class="info-value">石梁 + 花岗岩墩 + 桥亭</span></div>
+                <div class="info-row"><span class="info-label">特色</span><span class="info-value">稳重石砌，历经加固，承载古韵</span></div>
+            </div>
+        </div>
+        <!-- 西边梁桥 -->
+        <div class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-arrow-left"></i>西边梁桥</h2>
+            </div>
+            <div class="section-content">
+                <div class="info-row"><span class="info-label">长度</span><span class="info-value"><strong>137.3 m</strong></span></div>
+                <div class="info-row"><span class="info-label">桥墩数量</span><span class="info-value">8 座桥墩</span></div>
+                <div class="info-row"><span class="info-label">桥孔数量</span><span class="info-value">7 个桥孔</span></div>
+                <div class="info-row"><span class="info-label">结构组成</span><span class="info-value">石梁桥、石墩、桥亭相缀</span></div>
+                <div class="info-row"><span class="info-label">风貌</span><span class="info-value">与东段遥相呼应，亭阁错落</span></div>
+            </div>
+        </div>
+        <!-- 中间浮桥 -->
+        <div class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-ship"></i>中间浮桥</h2>
+            </div>
+            <div class="section-content">
+                <div class="info-row"><span class="info-label">长度</span><span class="info-value"><strong>97.3 m</strong></span></div>
+                <div class="info-row"><span class="info-label">连接方式</span><span class="info-value">18 只木船并列铁链连接</span></div>
+                <div class="info-row"><span class="info-label">启闭功能</span><span class="info-value">每日定时开启，便于大船通行</span></div>
+                <div class="info-row"><span class="info-label">智慧亮点</span><span class="info-value">浮梁结合，洪水来时解缆泄洪，刚柔并济</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 桥亭匠心部分：遮护与抗风御潮 -->
+    <div class="pavilion-section">
+        <div class="pavilion-title">
+            <i class="fas fa-landmark"></i> 桥亭 · 匠心独运
+            <span style="font-size:0.8rem; background: #eef3f7; padding: 4px 12px; border-radius: 40px;">遮风避雨 · 抗风御潮</span>
+        </div>
+        <div class="pavilion-stats">
+            <div class="pavilion-type"><div class="pavilion-number">12 座</div><div>殿式阁</div><small style="color:#4f7e8f;">端庄雄伟，脊饰华美</small></div>
+            <div class="pavilion-type"><div class="pavilion-number">18 座</div><div>杂式亭台</div><small style="color:#4f7e8f;">形态各异，精巧灵动</small></div>
+            <div class="pavilion-type"><div class="pavilion-number">30 座</div><div>桥亭总计</div><small style="color:#4f7e8f;">“廿四楼台廿四样”</small></div>
+        </div>
+        <div class="benefit-list">
+            <li><i class="fas fa-umbrella"></i> 为桥梁与行人提供遮护，减少日晒雨淋侵蚀</li>
+            <li><i class="fas fa-weight-hanging"></i> 增加桥身自重，提升稳定性与抗风能力</li>
+            <li><i class="fas fa-water"></i> 增强御潮性能，延长桥梁整体寿命</li>
+            <li><i class="fas fa-draw-polygon"></i> 美学与工程结合，成为潮州文化地标</li>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem; background: #ffffffaa; border-radius: 1.5rem; padding: 0.5rem 1rem; color: #2c6579;"><i class="fas fa-leaf"></i> 桥亭设计既体现宋代建筑遗风，又融合明清装饰，每个亭台匾额楹联皆有典故，漫步桥上如入画境。</p>
+    </div>
+
+    <!-- 精细结构数据: 桥墩/桥孔/总桥长拆分 -->
+    <div class="structural-detail">
+        <h3 style="display: flex; align-items: center; gap: 0.5rem; color: #166e87;"><i class="fas fa-chart-simple"></i> 结构密码 · 精确参数</h3>
+        <div class="grid-two">
+            <div class="detail-item"><div class="detail-label">东梁桥总长</div><div class="detail-number">283.35 m</div><div style="font-size:0.75rem;">12个桥墩+1桥台·12孔</div></div>
+            <div class="detail-item"><div class="detail-label">西梁桥总长</div><div class="detail-number">137.3 m</div><div style="font-size:0.75rem;">8个桥墩·7个桥孔</div></div>
+            <div class="detail-item"><div class="detail-label">中间浮桥</div><div class="detail-number">97.3 m</div><div style="font-size:0.75rem;">18只木船连接而成</div></div>
+            <div class="detail-item"><div class="detail-label">桥亭合计</div><div class="detail-number">30 座</div><div style="font-size:0.75rem;">殿式阁12 + 杂式亭18</div></div>
+        </div>
+        <hr>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; font-size: 0.9rem;">
+            <span><i class="fas fa-cube"></i> 东边石墩：12座 + 西边石墩：8座 → 共20座主墩 + 东桥台1座</span>
+            <span><i class="fas fa-archway"></i> 东梁桥孔12 + 西梁桥孔7 = 19个石梁桥孔</span>
+            <span><i class="fas fa-water-ladder"></i> 浮桥段可实现开合，古时“过河拆桥”奇观</span>
+        </div>
+        <div style="margin-top: 1rem; background: #e2f0f7; padding: 0.6rem 1rem; border-radius: 2rem; font-size: 0.85rem; color: #005166;">
+            <i class="fas fa-ruler-combined"></i> 全桥总长518米 = 东梁桥283.35米 + 西梁桥137.3米 + 浮桥97.3米，完美契合历史记载。
+        </div>
+    </div>
+
+    <!-- 抗风御潮与稳定性的设计说明，呼应桥亭重量作用 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem; justify-content: space-between;">
+        <div style="flex:1; background:#f3fafee6; border-radius:1.5rem; padding:1rem 1.2rem; border-left:6px solid #64b5cf;">
+            <i class="fas fa-wind" style="font-size: 1.3rem; color:#2b95b3;"></i>
+            <h4 style="margin: 0.3rem 0 0.5rem 0; color:#166277;">抗风御潮机理</h4>
+            <p style="font-size:0.9rem;">桥亭使桥面重量大幅增加，整体重心降低，提高桥梁抗风稳定性；同时石梁桥墩与浮桥组合，利用浮桥柔性减少水流冲击刚性损坏，寿命延长。</p>
+        </div>
+        <div style="flex:1; background:#f3fafee6; border-radius:1.5rem; padding:1rem 1.2rem; border-left:6px solid #64b5cf;">
+            <i class="fas fa-hard-hat" style="font-size: 1.3rem; color:#2b95b3;"></i>
+            <h4 style="margin: 0.3rem 0 0.5rem 0; color:#166277;">遮护与耐久性</h4>
+            <p style="font-size:0.9rem;">桥亭为木石结构提供遮挡，减少雨水对石梁缝隙的侵蚀，也降低木构件日晒老化速率，同时成为行人休憩观景的佳处。</p>
+        </div>
+        <div style="flex:1; background:#f3fafee6; border-radius:1.5rem; padding:1rem 1.2rem; border-left:6px solid #64b5cf;">
+            <i class="fas fa-history" style="font-size: 1.3rem; color:#2b95b3;"></i>
+            <h4 style="margin: 0.3rem 0 0.5rem 0; color:#166277;">浮梁结合·千年智慧</h4>
+            <p style="font-size:0.9rem;">宋代始建，明代形成“十八梭船廿四洲”格局，浮桥可解开让大型船只通过，闭合成桥，代表了古代桥梁工程的高超技艺。</p>
+        </div>
+    </div>
+    </div>
+   <div class="footer">
+        <p >潮州广济桥 · 全国重点文物保护单位 · 千年乡愁古桥</p>
+    </div>
+</body>
+</html>

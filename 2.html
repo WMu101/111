@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>时间刻度</title>
+    <link rel="stylesheet" href="1.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef7ff 0%, #d9eaf9 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #2c5c97;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c5c97;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* 时间轴样式 */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #2c5c97;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-left: 50px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #2c5c97;
+            border: 4px solid #f5f7fa;
+            z-index: 1;
+        }
+
+        .timeline-date {
+            color: #2c5c97;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .timeline-content p {
+            margin-bottom: 10px;
+        }
+
+        /* 图片展示区 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 600px) {
+            .timeline::before {
+                left: 15px;
+            }
+            .timeline-item {
+                margin-left: 40px;
+            }
+            .timeline-dot {
+                left: -33px;
+                width: 16px;
+                height: 16px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body{
+    background: linear-gradient(145deg, #eef7ff 0%, #d9eaf9 100%);
+  }
+
+  .carousel {
+    width: 800px;
+    height: 450px;
+    margin: 50px auto;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #eee;
+    border-radius: 8px;
+  }
+
+  .carousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .carousel img.active {
+    opacity: 1;
+  }
+
+  .btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .prev {
+    left: 15px;
+  }
+
+  .next {
+    right: 15px;
+  }
+
+  .dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(251, 202, 202, 0.5);
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: #fff;
+  }
+    </style>
+</head>
+<body>
+
+
+
+    <div id="a1">
+        <ul>
+            <li><a href="1.html">首页</a></li>
+            <li><a href="2.html">时间刻度</a></li>
+            <li><a href="3.html">结构密码</a></li>
+            <li><a href="4.html">烟火气息</a></li>
+            
+        </ul>
+        
+    </div>
+    
+    <body>
+
+<div class="carousel" id="carousel">
+  <img src="1.jpg" class="active" alt="图1">
+  <img src="2.jpg" alt="图2">
+  <img src="3.jpg" alt="图3">
+  <img src="6.jpg" alt="图4">
+
+  <button class="btn prev">&lt;</button>
+  <button class="btn next">&gt;</button>
+
+  <div class="dots">
+    <span class="dot active" data-index="0"></span>
+    <span class="dot" data-index="1"></span>
+    <span class="dot" data-index="2"></span>
+    <span class="dot" data-index="3"></span>
+  </div>
+</div>
+
+<script>
+  const imgs = document.querySelectorAll('#carousel img');
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+
+  let index = 0;
+  const len = imgs.length;
+  function showImg(n) {
+    imgs[index].classList.remove('active');
+    dots[index].classList.remove('active');
+
+    index = (n + len) % len;
+
+    imgs[index].classList.add('active');
+    dots[index].classList.add('active');
+  }
+  prevBtn.addEventListener('click', () => {
+    showImg(index - 1);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    showImg(index + 1);
+  });
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      showImg(i);
+    });
+  });
+  setInterval(() => {
+    showImg(index + 1);
+  }, 3000);
+</script>
+
+</body>
+    <div class="container">
+        <header>
+            <h1>中国四大古桥之一——潮州广济桥</h1>
+            <p class="subtitle">广济桥的千年历史变迁</p>
+        </header>
+
+        <div class="timeline">
+            <!-- 南宋时期 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 乾道七年（1171）</div>
+                <div class="timeline-content">
+                    <p>潮州知州曾汪主持建桥，江心矗立一菱形石洲，东西向86艘梭船连接而成浮桥，历时3个月，命名为“康济桥”。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 淳熙元年（1174）</div>
+                <div class="timeline-content">
+                    <p>韩江大水冲走过半梭船，时任知州常祎将梭船改小，数量由86只增加至106只。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 淳熙六年（1179）</div>
+                <div class="timeline-content">
+                    <p>知州朱江在曾汪的基础上从江岸向江心建两个桥墩，并在三个洲上分别建亭，开启墩上建亭的历史。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 淳熙七年（1180）</div>
+                <div class="timeline-content">
+                    <p>通判王正功在靠西岸的江面增建一墩，并尝试铺架梁板，解决浮桥妨碍上下游航运的矛盾，进入浮桥与梁桥相结合的阶段。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 淳熙十六年（1189）</div>
+                <div class="timeline-content">
+                    <p>知州丁允元从西岸增建四墩，至此西岸至江心便有八洲七孔。潮州百姓将这段桥称为“丁侯桥”。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 庆元二年（1196）</div>
+                <div class="timeline-content">
+                    <p>知州陈宏规建东三、四洲。进入东西桥异称的阶段，西桥称“丁侯桥”，东桥称“济川桥”。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 开禧二年（1206）</div>
+                <div class="timeline-content">
+                    <p>知州林会一举而建五洲，是建墩规模中最大的一次，至此，东桥十三洲遂告完成。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">南宋 绍定元年（1228）</div>
+                <div class="timeline-content">
+                    <p>知州孙叔谨在西岸八洲的基础上增筑三石洲，西桥十洲宣告完成，全桥二十三个洲全部落成，格局初定。</p>
+                </div>
+            </div>
+
+            <!-- 元时期 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">元 大德十年（1306）</div>
+                <div class="timeline-content">
+                    <p>判官买住将木梁改为石梁，但经验不足，架了四孔，石板过薄，不久便折断，后又换成木梁，开石板代替木梁的先河。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">元 至正四年（1344）</div>
+                <div class="timeline-content">
+                    <p>府判乔贤对全桥大修，结束东西桥异称，专用“济川桥”。</p>
+                </div>
+            </div>
+
+            <!-- 明时期 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">明 宣德十年（1435）</div>
+                <div class="timeline-content">
+                    <p>在知府王源的主持下，古桥迎来规模空前的维修，东西两桥全用亭屋覆盖，十二座楼阁分布其间。竣工后，因“取济百粤之民，其功甚大也”，更桥名为“广济桥”，沿用至今。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">明 嘉靖九年（1530）</div>
+                <div class="timeline-content">
+                    <p>知府丘其仁继续“易梁以石”，将原有的24只梭船减去6只。至此，“十八梭船廿四洲”的格局才确立，并开创桥上设管理机构的先河。</p>
+                </div>
+            </div>
+
+            <!-- 清时期 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">清 顺治七年（1650）</div>
+                <div class="timeline-content">
+                    <p>郑成功围攻潮州城，久攻不下，广济桥毁于兵火，总兵蔡元修复，三年后复遭兵毁。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">清 道光二十二年（1842）</div>
+                <div class="timeline-content">
+                    <p>大水冲毁东岸桥墩，一只铁牛跌入河中。此后，有“潮州湘桥好风流，十八梭船廿四洲，廿四楼台廿四样，二只铁牛一只溜”的民谣。</p>
+                </div>
+            </div>
+
+            <!-- 近现代 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">1949年10月</div>
+                <div class="timeline-content">
+                    <p>中国人民解放军韩江纵队第四支队从凤凰山根据地出发，经过广济桥进入潮州城，潮州城宣告解放。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">1958年</div>
+                <div class="timeline-content">
+                    <p>潮安人民政府加固旧桥墩，在中间原浮桥部分增建2个高桩承台式桥梁，铺设路面。次年4月1日，正式通车，改名“跃进桥”，这是有史以来汽车第一次驶过广济桥。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">1979年</div>
+                <div class="timeline-content">
+                    <p>再次扩建，原米桥面作为行车道，桥两侧各加宽2米作为人行道。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2003年</div>
+                <div class="timeline-content">
+                    <p>广济桥按明代风格进行全面维修，历时近4年主体修复工程共耗资9800万元人民币，其中海内外华侨华人就捐款3700多万元人民币。修复后的广济桥梁舟结合、造型古雅，成为潮州一道亮丽风景。</p>
+                    <p>近年来，广济桥上有了常态化非遗展示与动态化非遗集中，集中展示潮州手拉朱泥壶、潮州木雕、潮绣、潮州麦秆画、潮州陶瓷以及综合类非遗项目等，重启了新时期的桥市，再现“一里长桥一里市”的盛景。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2007年6月18日</div>
+                <div class="timeline-content">
+                    <p>广济桥修复竣工，重现明代风格的“廿四楼台”与“十八梭船”历史风貌，向海内外游客开放。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2018年2月</div>
+                <div class="timeline-content">
+                    <p>潮州一江两岸夜景正式亮灯，广济桥成为灯光秀最亮眼的主角。后命名为“凤城之光”。是潮州的历史，就是潮人的故事。</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>潮州广济桥 · 千年古桥的历史变迁</p>
+        </footer>
+
+    </div>
+    <div class="footer">
+        <p>潮州广济桥 · 全国重点文物保护单位 · 千年乡愁古桥</p>
+    </div>
+</body>
+</html>

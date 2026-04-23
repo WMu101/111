@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广济桥·浮舟连渡</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a2a3a;
+            font-family: "Microsoft YaHei", sans-serif;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        .difficulty {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+        }
+        .diff-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #666;
+            color: white;
+            transition: 0.2s;
+        }
+        .diff-btn.active {
+            background: #ffd700;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .score-board {
+            color: #ffd700;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 1px 3px #000;
+        }
+
+        .title {
+            color: #ffd700;
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px #000;
+        }
+        #game {
+            width: 1000px;
+            height: 600px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #4682B4 100%);
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+        .game-view {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6000px;
+            height: 100%;
+            transition: left 0.5s ease-out;
+        }
+
+        .bank {
+            position: absolute;
+            bottom: 180px;
+            width: 220px;
+            height: 50px; /* 👈 这里修改为和小船一样的高度 */
+            background: #D2B48C;
+            border-top: 10px solid #553211;
+        }
+        .left-bank  { left: 0; }
+        .bridge-bank{ left: 5400px; background: #bfa37f; }
+
+        .boat {
+            position: absolute;
+            bottom: 180px;
+            height: 50px;
+            background: #8B4513;
+            border-radius: 25px;
+            border: 3px solid #553211;
+        }
+
+        .player {
+            width: 40px;
+            height: 60px;
+            background: #FFD700;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 300px;
+            left: 100px;
+            z-index: 10;
+        }
+        .player::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffebbb;
+            border-radius: 50%;
+            top: -20px;
+            left: 10px;
+        }
+
+        .water {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 180px;
+            background: rgba(0,100,200,0.3);
+            animation: water 2s infinite linear;
+        }
+        @keyframes water {
+            0%{background-position:0 0}
+            100%{background-position:100px 0}
+        }
+
+        .power-bar {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 22px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid #fff;
+            border-radius: 11px;
+            overflow: hidden;
+            display: none;
+            z-index: 20;
+        }
+        .power-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ff4500, #ffd700);
+            width: 0%;
+            transition: width 0.05s;
+        }
+
+        .tip {
+            color: white;
+            margin-top: 12px;
+            font-size: 16px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        #gameOver, #success {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.92);
+            color: #fff;
+            padding: 35px 45px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 22px;
+            z-index: 999;
+            display: none;
+            min-width: 340px;
+        }
+        .postcard {
+            width: 100%;
+            margin: 16px 0;
+            border: 3px solid #ffd700;
+            border-radius: 8px;
+        }
+        .final-score {
+            color: #ffd700;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        button {
+            margin-top: 18px;
+            padding: 10px 24px;
+            font-size: 17px;
+            background: #ffd700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="title">🌉 广济桥·浮舟连渡</div>
+
+<div class="difficulty">
+    <button class="diff-btn active" data-level="easy">简单</button>
+    <button class="diff-btn" data-level="normal">中等</button>
+    <button class="diff-btn" data-level="hard">困难</button>
+</div>
+
+<div class="score-board">
+    跳跃次数：<span id="jump-count">0</span> ｜ 精准度：<span id="accuracy">0</span>%
+</div>
+
+<div id="game">
+    <div class="game-view" id="view">
+        <div class="bank left-bank"></div>
+        <div class="bank bridge-bank"></div>
+        <div class="water"></div>
+        <div class="player"></div>
+    </div>
+
+    <div class="power-bar"><div class="power-fill"></div></div>
+
+    <div id="gameOver">
+        ❌ 落水失败！<br>
+        <button onclick="restart()">再来一次</button>
+    </div>
+
+    <div id="success">
+        ✅ 成功登上广济桥！<br>
+        <div class="final-score" id="final-score-text"></div>
+
+        <img class="postcard" src="2.jpg" alt="广济桥">
+
+        <button onclick="restart()">再玩一次</button>
+    </div>
+</div>
+
+<div class="tip">⌨️ 按住空格键蓄力，松开跳跃<br>从桥头跳过18艘船到达桥尾</div>
+
+<audio id="chargeSound" preload="auto">
+   <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+</audio>
+<audio id="jumpSound" preload="auto">
+   <source src="https://assets.mixkit.co/sfx/preview/mixkit-animated-fast-jump-167.mp3" type="audio/mpeg">
+</audio>
+<audio id="successSound" preload="auto">
+   <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+</audio>
+<audio id="failSound" preload="auto">
+   <source src="https://assets.mixkit.co/sfx/preview/mixkit-losing-bleeps-2026.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const player = document.querySelector('.player');
+    const view = document.getElementById('view');
+    const gameOver = document.getElementById('gameOver');
+    const success = document.getElementById('success');
+    const powerFill = document.querySelector('.power-fill');
+    const powerBar = document.querySelector('.power-bar');
+    const finalScoreText = document.getElementById('final-score-text');
+
+    let isJumping = false, charging = false, power = 0;
+    let jumpCount = 0, totalAccuracy = 0;
+    let currentLevel = "easy";
+    let gameEnded = false;
+    const BOAT_COUNT = 18;
+
+    const PLAYER_START_X = 100;
+    const PLAYER_GROUND_Y = 230;
+    const GAME_WIDTH = 1000;
+
+    const levelData = {
+        easy: generateBoats(180),
+        normal: generateBoats(150),
+        hard: generateBoats(120)
+    };
+
+    function generateBoats(width) {
+        let boats = [];
+        let x = 240;
+        for (let i = 0; i < BOAT_COUNT; i++) {
+            boats.push({ x, w: width });
+            let gap = Math.random() * 100 + 60;
+            x += width + gap;
+        }
+        return boats;
+    }
+
+    init();
+    setDifficulty();
+
+    function init() {
+        renderBoats();
+        restart();
+    }
+
+    function renderBoats() {
+        document.querySelectorAll('.boat').forEach(b => b.remove());
+        levelData[currentLevel].forEach(b => {
+            const boat = document.createElement('div');
+            boat.className = 'boat';
+            boat.style.left = b.x + 'px';
+            boat.style.width = b.w + 'px';
+            view.appendChild(boat);
+        });
+    }
+
+    function setDifficulty() {
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentLevel = btn.dataset.level;
+                restart();
+            };
+        });
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.code !== 'Space' || isJumping || charging || gameEnded) return;
+        e.preventDefault();
+        charging = true;
+        power = 0;
+        powerBar.style.display = 'block';
+
+        const chargeTimer = setInterval(() => {
+            if (!charging) { clearInterval(chargeTimer); return; }
+            power = Math.min(30, power + 1);
+            powerFill.style.width = (power / 30 * 100) + '%';
+        }, 30);
+    });
+
+    document.addEventListener('keyup', e => {
+        if (e.code !== 'Space' || !charging || isJumping || gameEnded) return;
+        e.preventDefault();
+        charging = false;
+        powerBar.style.display = 'none';
+        jumpCount++;
+        document.getElementById('jump-count').innerText = jumpCount;
+        isJumping = true;
+        jump();
+    });
+
+    function jump() {
+        const startX = player.offsetLeft;
+        const distance = power * 18;
+        const targetX = startX + distance;
+        const height = 130;
+        const duration = 600;
+        const start = Date.now();
+
+        const t = setInterval(() => {
+            const p = Math.min((Date.now() - start) / duration, 1);
+            const x = startX + distance * p;
+            const y = PLAYER_GROUND_Y + Math.sin(p * Math.PI) * height;
+
+            player.style.left = x + 'px';
+            player.style.bottom = y + 'px';
+
+            if (p >= 1) {
+                clearInterval(t);
+                isJumping = false;
+                player.style.bottom = PLAYER_GROUND_Y + 'px';
+                followCamera(targetX);
+                checkLand(targetX);
+            }
+        }, 16);
+    }
+
+    function followCamera(x) {
+        let shift = -(x - GAME_WIDTH / 2);
+        shift = Math.min(0, shift);
+        view.style.left = shift + 'px';
+    }
+
+    function checkLand(x) {
+        const w = 40;
+        let safe = false;
+        let bestAcc = 0;
+
+        levelData[currentLevel].forEach(b => {
+            const center = b.x + b.w / 2;
+            const acc = Math.max(0, 100 - Math.abs(x - center) * 0.6);
+            if (acc > bestAcc) bestAcc = acc;
+            if (x >= b.x && x + w <= b.x + b.w) safe = true;
+        });
+
+        totalAccuracy = totalAccuracy === 0 ? bestAcc : (totalAccuracy * (jumpCount - 1) + bestAcc) / jumpCount;
+        document.getElementById('accuracy').innerText = Math.round(totalAccuracy);
+
+        if (x >= 5400 && x <= 5620 - w) {
+            gameEnded = true;
+            let score = Math.round(totalAccuracy*0.7 + (100 - jumpCount*3));
+            finalScoreText.innerText = `最终得分：${Math.max(score,0)} 分`;
+            success.style.display = 'block';
+            successSound.play();
+            return;
+        }
+
+        if (!safe) {
+            gameEnded = true;
+            failSound.play();
+            gameOver.style.display = 'block';
+        }
+    }
+
+    function restart() {
+        player.style.left = PLAYER_START_X + 'px';
+        player.style.bottom = PLAYER_GROUND_Y + 'px';
+        view.style.left = '0px';
+        gameOver.style.display = 'none';
+        success.style.display = 'none';
+        
+        isJumping = charging = false;
+        gameEnded = false;
+        power = jumpCount = totalAccuracy = 0;
+        
+        document.getElementById('jump-count').innerText = 0;
+        document.getElementById('accuracy').innerText = 0;
+        powerFill.style.width = '0%';
+        renderBoats();
+    }
+</script>
+</body>
+</html>

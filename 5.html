@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古都西安 - 旅游指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 导航栏 */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .logo {
+            color: #333;
+            font-weight: bold;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+        nav a.active {
+            color: #d32f2f;
+        }
+        nav a:hover {
+            color: #d32f2f;
+        }
+
+        /* 顶部横幅 */
+        .banner {
+            height: 200px;
+            background: url('https://picsum.photos/id/1018/1920/600') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .banner p {
+            font-size: 16px;
+        }
+
+        /* 通用模块 */
+        section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        section h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        /* 西安简介模块 */
+        .intro-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .intro-text p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+        .intro-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* 视频模块 */
+        .video-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        /* 西安精华卡片模块 —— 已修改：固定3列并排 */
+        .essence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 固定3列 */
+            gap: 20px; /* 缩小间距 */
+            max-width: 900px; /* 整体缩小宽度 */
+            margin: 0 auto;
+        }
+        .essence-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .essence-card img {
+            width: 100%;
+            height: 160px; /* 缩小图片高度 */
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 15px; /* 缩小内边距 */
+        }
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: #222;
+            font-size: 16px;
+        }
+        .card-content p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .intro-container {
+                grid-template-columns: 1fr;
+            }
+            .banner h1 {
+                font-size: 28px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            .essence-grid {
+                grid-template-columns: 1fr; /* 手机端自动单列 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">西安</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">首页</a></li>
+                    <li><a href="#">景点介绍</a></li>
+                    <li><a href="#">美食文化</a></li>
+                    <li><a href="#">历史文化</a></li>
+                    <li><a href="#">留言反馈</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 顶部横幅 -->
+    <div class="banner">
+        <h1>古都西安</h1>
+        <p>一座承载着五千年中华文明的历史名城</p>
+    </div>
+
+    <!-- 西安简介模块 -->
+    <section class="intro-section">
+        <h2>广济桥简介</h2>
+        <div class="intro-container">
+            <div class="intro-text">
+                <p>广济桥，俗称湘子桥，位于广东省潮州市古城东门外，横跨韩江，联结东西两岸，是中国四大古桥之一，也是世界上最早的启闭式桥梁。它始建于南宋乾道七年（1171 年），至明嘉靖九年（1530 年）形成 “十八梭船廿四洲” 的格局，集梁桥、浮桥、拱桥于一体，是中国桥梁史上的孤例。</p>
+                <p>这座桥见证了宋元明清数百年的时光流转，曾是古代广东通向闽浙的交通要津，如今作为全国重点文物保护单位，保留着 “梁舟结合、可开可合” 的独特构造，白天闭合供行人通行，夜间开启方便大船通航，被誉为桥梁建筑的智慧典范。</p>
+                <p>今天的广济桥是潮州的文化地标与旅游名片，每年吸引数百万游客前来打卡，感受 “十八梭船锁画桥” 的千年风情。</p>
+            </div>
+            <div class="intro-img">
+                <img src="https://picsum.photos/id/1075/800/600" alt="西安钟楼夜景">
+            </div>
+        </div>
+    </section>
+
+    <!-- 走进西安视频模块 -->
+    <section class="video-section">
+        <h2>走进广济桥</h2>
+        <div class="video-container">
+            <video controls poster="https://picsum.photos/id/1016/1200/600">
+                <source src="广济桥.mp4" type="video/mp4">
+                您的浏览器不支持视频播放
+            </video>
+        </div>
+    </section>
+
+    <!-- 西安精华卡片模块 -->
+    <section class="essence-section">
+        <h2>广济精华</h2>
+        <div class="essence-grid">
+            <div class="essence-card">
+                <img src=地图.png alt="历史遗迹">
+                <div class="card-content">
+                    <h3><a href="https://map.baidu.com/@12986877.486514384,2695802.7722595884,17z/latlng%3D23.668877%252C116.661836%26title%3D%25E5%25B9%25BF%25E6%25B5%258E%25E6%25A1%25A5%26content%3D%25E6%25BD%25AE%25E5%25B7%259E%25E5%25B8%2582%25E6%25B9%2598%25E6%25A1%25A5%25E5%258C%25BA%25E7%258E%25AF%25E5%259F%258E%25E4%25B8%259C%25E8%25B7%25AF%26autoOpen%3Dtrue">地理位置</a></h3>
+                    
+                </div>
+            </div>
+            <div class="essence-card">
+                <img src="https://picsum.photos/id/1080/600/400" alt="特色美食">
+                <div class="card-content">
+                    <h3>相关人物</h3>
+                   
+                </div>
+            </div>
+            <div class="essence-card">
+                <img src="小游戏.png" alt="传统文化">
+                <div class="card-content">
+                    <h3><a href="">游戏互动</a></h3>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2025 西安旅游指南. 保留所有权利.</p>
+    </footer>
+</body>
+</html>
